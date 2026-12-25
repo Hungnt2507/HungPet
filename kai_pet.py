@@ -344,7 +344,7 @@ CHRISTMAS_CARE_ITEMS = [
 ]
 
 CHRISTMAS_SECRET_LOVE_NOTES = [
-    "Gửi cậu mùa Giáng Sinh,\nCảm ơn cậu vì đã đến bên tớ từ những ngày đầu tháng 10 và sưởi ấm cả mùa đông này của tớ. Mong rằng mùa đông này cậu luôn khỏe mạnh, bình an và thật hạnh phúc nhé!",
+    "Gửi cậu mùa Giáng Sinh,\nCảm ơn cậu vì đã đến, yêu và sưởi ấm tớ. Mong rằng mùa đông này cậu luôn khỏe mạnh, bình an và thật hạnh phúc nhé!",
     "Merry Christmas cậu yêu của tớ!\nDù ngoài trời có gió lạnh hay bận rộn thế nào, cậu vẫn luôn có tớ đứng ở góc màn hình này chờ lắng nghe và thương cậu thật nhiều!",
     "Nếu ông già Noel hỏi tớ muốn quà gì nhất năm nay, tớ sẽ chỉ trả lời là muốn được đồng hành cùng cậu qua thật nhiều mùa Giáng Sinh nữa thôi ><",
     "Nếu cậu hỏi món quà tuyệt vời nhất năm nay của tớ là gì? Thì đó là cậu nên tớ sẽ giữ mãi và không bao giờ đổi trả đâu.",
