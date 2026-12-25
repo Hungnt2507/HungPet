@@ -280,6 +280,76 @@ SECRET_LOVE_NOTES = [
     "Thương vợ iu của tớ nhất trên đời! Chúc cậu hôm nay thật nhiều niềm vui và luôn mỉm cười thật tươi như lúc cậu đang đọc những dòng này nhé ><",
 ]
 
+CHRISTMAS_CLICK_MESSAGES = [
+    "Giáng Sinh lạnh không cậu? Lại đây tớ sưởi ấm cho!",
+    "Merry Christmas cậu nhé!",
+    "Hôm nay cậu mặc đủ ấm chưa đó?",
+    "Noel này có tớ ở cạnh cậu rồi nha~",
+]
+
+CHRISTMAS_LOVE_MESSAGES = [
+    "Quà Giáng Sinh tuyệt nhất của tớ chính là cậu!",
+    "Noel lạnh nhưng nghĩ tới cậu là thấy ấm áp liền~",
+    "Thương cậu suốt cả mùa đông và mọi mùa sau nữa ><",
+    "Merry Christmas người thương nhất của tớ!",
+]
+
+CHRISTMAS_DAYDREAM_MESSAGES = [
+    "Đang mơ đón tuyết rơi cùng cậu...",
+    "Ước gì Noel này được ôm cậu thật lâu~",
+    "Trong đầu tớ toàn là cậu và mùi ca cao nóng...",
+    "Mùa đông đẹp nhất là khi được ngắm nụ cười cậu!",
+]
+
+CHRISTMAS_QA_CONVERSATIONS = [
+    {
+        "question": "Giáng Sinh này cậu ước gì nhất nào?",
+        "options": [
+            ("Ước được ở cạnh cậu", "Điều ước thành sự thật rồi nè, tớ ở ngay đây ><", "love"),
+            ("Ước nhiều niềm vui", "Tớ chúc cậu cả mùa đông luôn cười thật tươi nha!", "happy"),
+            ("Ước được ăn ngon", "Ngon thì chia tớ một miếng với nha cậu~", "daydream"),
+        ],
+    },
+    {
+        "question": "Trời se lạnh rồi, cậu thấy thế nào?",
+        "options": [
+            ("Hơi lạnh một xíu", "Để tớ quàng khăn rồi ôm cậu sưởi ấm ngay đây!", "love"),
+            ("Ấm áp lắm cậu ơi", "Có cậu thấy ấm là tớ cũng vui lây luôn~", "happy"),
+            ("Thèm ca cao nóng", "Tớ pha sẵn ca cao marshmallow trong menu cho cậu rồi đó!", "daydream"),
+        ],
+    },
+    {
+        "question": "Noel cậu thích làm gì với tớ nhất?",
+        "options": [
+            ("Đi dạo ngắm đèn", "Nắm tay cậu đi khắp phố là thích nhất luôn~", "daydream"),
+            ("Ngồi ôm nhau sưởi ấm", "Nghe thôi đã thấy tim ấm ran rồi này ><", "shy"),
+            ("Chụp hình cùng nhau", "Để tớ đội mũ Noel tạo dáng chuẩn cho cậu chụp nha!", "happy"),
+        ],
+    },
+    {
+        "question": "Cậu đoán xem ông già Noel gửi gì cho cậu?",
+        "options": [
+            ("Gửi bé Hùng nè", "Chuẩn luôn! Tớ tự gói mình tặng cậu đó ><", "love"),
+            ("Gửi thật nhiều quà", "Quà gì cũng không đáng yêu bằng cậu đâu~", "happy"),
+            ("Gửi thật nhiều ôm", "Tớ gửi trước cho cậu một cái ôm thật chặt nè!", "shy"),
+        ],
+    },
+]
+
+CHRISTMAS_CARE_ITEMS = [
+    ("Ca cao nóng marshmallow", "Ấm sực luôn rồi, ngọt ngang nụ cười của cậu đó~", "headpat"),
+    ("Bánh quy gừng Giáng Sinh", "Ngon giòn rụm luôn, cảm ơn cậu yêu nhiều nha!", "happy"),
+    ("Quàng khăn ấm cho tớ", "Có bàn tay cậu quàng cho là hết lạnh cả mùa đông ><", "shy"),
+    ("Ôm sưởi ấm mùa đông", "Được ôm cậu một cái là tim tớ tan chảy rồi này!", "love"),
+]
+
+CHRISTMAS_SECRET_LOVE_NOTES = [
+    "Gửi cậu mùa Giáng Sinh,\nCảm ơn cậu vì đã đến bên tớ từ những ngày đầu tháng 10 và sưởi ấm cả mùa đông này của tớ. Mong rằng mùa đông này cậu luôn khỏe mạnh, bình an và thật hạnh phúc nhé!",
+    "Merry Christmas cậu yêu của tớ!\nDù ngoài trời có gió lạnh hay bận rộn thế nào, cậu vẫn luôn có tớ đứng ở góc màn hình này chờ lắng nghe và thương cậu thật nhiều!",
+    "Nếu ông già Noel hỏi tớ muốn quà gì nhất năm nay, tớ sẽ chỉ trả lời là muốn được đồng hành cùng cậu qua thật nhiều mùa Giáng Sinh nữa thôi ><",
+    "Nếu cậu hỏi món quà tuyệt vời nhất năm nay của tớ là gì? Thì đó là cậu nên tớ sẽ giữ mãi và không bao giờ đổi trả đâu.",
+]
+
 
 @dataclass
 class FxParticle:
@@ -326,9 +396,14 @@ class AttachedBubble:
         elif sys.platform == "darwin":
             bw.wm_attributes("-transparent", True)
 
-        bg_color = "#BCE6FF" if style == "blue" else "#FFD1E3"
-        border_color = "#94D4FA" if style == "blue" else "#F7A8C8"
-        text_color = "#1E293B" if style == "blue" else "#5C1D38"
+        if self.pet is not None and self.pet.christmas_mode:
+            bg_color = "#E6F5EC" if style == "blue" else "#FFE3E8"
+            border_color = "#7CC49E" if style == "blue" else "#F08FA0"
+            text_color = "#18422F" if style == "blue" else "#691B29"
+        else:
+            bg_color = "#BCE6FF" if style == "blue" else "#FFD1E3"
+            border_color = "#94D4FA" if style == "blue" else "#F7A8C8"
+            text_color = "#1E293B" if style == "blue" else "#5C1D38"
 
         try:
             pil_font = (
@@ -548,6 +623,28 @@ class BaseFloatingCard:
             "btn_fg": "#831843",
             "close": "#9D174D",
         },
+        "xmas_green": {
+            "bg": "#F2FBF5",
+            "border": "#7CC49E",
+            "title": "#166534",
+            "text": "#1E3A2F",
+            "btn_bg": "#FFFFFF",
+            "btn_hover": "#DCFCE7",
+            "btn_border": "#A7E3C1",
+            "btn_fg": "#14532D",
+            "close": "#4B7B62",
+        },
+        "xmas_red": {
+            "bg": "#FFF5F6",
+            "border": "#EE8E9C",
+            "title": "#B91C1C",
+            "text": "#5C1D28",
+            "btn_bg": "#FFFFFF",
+            "btn_hover": "#FFE1E6",
+            "btn_border": "#FBC4CE",
+            "btn_fg": "#881337",
+            "close": "#9F1239",
+        },
     }
 
     def __init__(self, pet: "KaiDesktopPet"):
@@ -700,7 +797,12 @@ class BaseFloatingCard:
         tw_title, _th_title, ox_title, _oy_title = self._text_size(td, title, f_title)
         hx = pad_x + ox_title + tw_title + 9
         hy = title_y + 8
-        heart_col = "#EC4899" if spec["theme"] == "pink" else "#38BDF8"
+        heart_colors = {
+            "pink": "#EC4899",
+            "xmas_green": "#16A34A",
+            "xmas_red": "#DC2626",
+        }
+        heart_col = heart_colors.get(spec["theme"], "#38BDF8")
         td.polygon(
             [
                 (hx, hy + 4),
@@ -843,7 +945,9 @@ class InteractiveChatPopup(BaseFloatingCard):
         self.qa_index = 0
 
     def show(self) -> None:
-        qa = QA_CONVERSATIONS[self.qa_index % len(QA_CONVERSATIONS)]
+        is_xmas = self.pet.christmas_mode
+        qa_list = CHRISTMAS_QA_CONVERSATIONS if is_xmas else QA_CONVERSATIONS
+        qa = qa_list[self.qa_index % len(qa_list)]
         self.qa_index += 1
         buttons = [
             (opt_text, lambda r=reply_text, k=reaction_kind: self._choose(k, r))
@@ -853,7 +957,7 @@ class InteractiveChatPopup(BaseFloatingCard):
             title="Hùng hỏi cậu nè",
             body_text=qa["question"],
             buttons=buttons,
-            theme="blue",
+            theme="xmas_green" if is_xmas else "blue",
             width=268,
             inline_buttons=False,
             auto_close_ms=18000,
@@ -868,15 +972,17 @@ class FeedCarePopup(BaseFloatingCard):
     """Feed & care selection speech bubble above Hùng."""
 
     def show(self) -> None:
+        is_xmas = self.pet.christmas_mode
+        items = CHRISTMAS_CARE_ITEMS if is_xmas else CARE_ITEMS
         buttons = [
             (label, lambda r=reply_text, k=reaction_kind: self._choose(k, r))
-            for label, reply_text, reaction_kind in CARE_ITEMS
+            for label, reply_text, reaction_kind in items
         ]
         self.show_bubble_card(
-            title="Nạp năng lượng cho Hùng",
+            title="Quà Giáng Sinh cho Hùng" if is_xmas else "Nạp năng lượng cho Hùng",
             body_text=None,
             buttons=buttons,
-            theme="pink",
+            theme="xmas_red" if is_xmas else "pink",
             width=268,
             inline_buttons=False,
             auto_close_ms=18000,
@@ -895,24 +1001,34 @@ class LoveNotePopup(BaseFloatingCard):
         self.note_idx = 0
 
     def show(self) -> None:
-        idx = self.note_idx % len(SECRET_LOVE_NOTES)
-        note_text = SECRET_LOVE_NOTES[idx]
+        is_xmas = self.pet.christmas_mode
+        notes = CHRISTMAS_SECRET_LOVE_NOTES if is_xmas else SECRET_LOVE_NOTES
+        idx = self.note_idx % len(notes)
+        note_text = notes[idx]
+        title = (
+            f"Thiệp Noel gửi cậu ({idx + 1}/{len(notes)})"
+            if is_xmas
+            else f"Thư nhỏ gửi cậu ({idx + 1}/{len(notes)})"
+        )
         self.show_bubble_card(
-            title=f"Thư nhỏ gửi cậu ({idx + 1}/{len(SECRET_LOVE_NOTES)})",
+            title=title,
             body_text=note_text,
             buttons=[
-                ("Thư tiếp theo ->", self._next_note),
+                ("Thiệp tiếp theo ->" if is_xmas else "Thư tiếp theo ->", self._next_note),
                 ("Đóng", self.hide),
             ],
-            theme="pink",
+            theme="xmas_red" if is_xmas else "pink",
             width=312,
             inline_buttons=True,
             auto_close_ms=None,
         )
 
     def _next_note(self) -> None:
-        self.note_idx = (self.note_idx + 1) % len(SECRET_LOVE_NOTES)
+        notes = CHRISTMAS_SECRET_LOVE_NOTES if self.pet.christmas_mode else SECRET_LOVE_NOTES
+        self.note_idx = (self.note_idx + 1) % len(notes)
         self.pet.spawn_heart_particles(count=4)
+        if self.pet.christmas_mode:
+            self.pet.spawn_snow_particles(count=3)
         self.show()
 
 
@@ -929,7 +1045,8 @@ class CleanSettingsMenu:
         m = tk.Toplevel(self.pet.win)
         m.overrideredirect(True)
         m.wm_attributes("-topmost", True)
-        m.configure(bg="#E5E7EB")
+        is_xmas = self.pet.christmas_mode
+        m.configure(bg="#F3C6CE" if is_xmas else "#E5E7EB")
 
         card = tk.Frame(m, bg="#FFFFFF", padx=8, pady=8)
         card.pack(padx=1, pady=1)
@@ -941,11 +1058,15 @@ class CleanSettingsMenu:
             text="Hùng",
             font=(self.font_family, 11, "bold"),
             bg="#FFFFFF",
-            fg="#111827",
+            fg="#991B1B" if is_xmas else "#111827",
         ).pack(side="left")
 
-        pill_bg = "#E0F2FE" if self.pet.walking_enabled else "#F3F4F6"
-        pill_fg = "#0369A1" if self.pet.walking_enabled else "#6B7280"
+        if is_xmas:
+            pill_bg = "#DCFCE7" if self.pet.walking_enabled else "#FFE4E6"
+            pill_fg = "#166534" if self.pet.walking_enabled else "#9F1239"
+        else:
+            pill_bg = "#E0F2FE" if self.pet.walking_enabled else "#F3F4F6"
+            pill_fg = "#0369A1" if self.pet.walking_enabled else "#6B7280"
         pill_txt = "Đang đi dạo" if self.pet.walking_enabled else "Đứng yên"
         tk.Label(
             header,
@@ -968,9 +1089,8 @@ class CleanSettingsMenu:
         self._item(card, "mail", "Hộp thư bí mật", self._open_note)
         self._item(card, "heart", "Xoa đầu Hùng", self._trigger_pet)
 
-        size_names = {145: "Nhỏ", 175: "Vừa", 210: "Lớn"}
-        cur_size = size_names.get(self.pet.pet_size, "Vừa")
-        self._item(card, "size", f"Kích thước: {cur_size}", self._cycle_size)
+        xmas_label = "Chế độ Giáng Sinh: Bật" if self.pet.christmas_mode else "Chế độ Giáng Sinh: Tắt"
+        self._item(card, "xmas", xmas_label, self._toggle_christmas)
 
         if sys.platform == "win32":
             startup_label = (
@@ -1023,9 +1143,11 @@ class CleanSettingsMenu:
         elif kind == "mail":
             c.create_rectangle(3, 5, 17, 15, outline=color, width=1.6)
             c.create_line(3, 6, 10, 11, 17, 6, fill=color, width=1.5)
-        elif kind == "size":
-            c.create_rectangle(4, 4, 16, 16, outline=color, width=1.6)
-            c.create_line(7, 13, 13, 7, fill=color, width=1.5)
+        elif kind == "xmas":
+            c.create_line(10, 3, 10, 17, fill=color, width=1.6)
+            c.create_line(3, 10, 17, 10, fill=color, width=1.6)
+            c.create_line(5, 5, 15, 15, fill=color, width=1.5)
+            c.create_line(15, 5, 5, 15, fill=color, width=1.5)
         elif kind == "startup":
             c.create_rectangle(3, 4, 17, 13, outline=color, width=1.6)
             c.create_line(7, 16, 13, 16, fill=color, width=1.6)
@@ -1111,10 +1233,8 @@ class CleanSettingsMenu:
     def _trigger_pet(self) -> None:
         self.pet.start_petting(force_intense=True)
 
-    def _cycle_size(self) -> None:
-        order = [145, 175, 210]
-        idx = (order.index(self.pet.pet_size) + 1) % len(order) if self.pet.pet_size in order else 1
-        self.pet.set_pet_size(order[idx])
+    def _toggle_christmas(self) -> None:
+        self.pet.toggle_christmas_mode()
 
     def _toggle_startup(self) -> None:
         new_state = not is_startup_enabled()
@@ -1171,6 +1291,8 @@ class KaiDesktopPet:
         self.pet_size = 145
         self.canvas_pad = 36
         self.win_size = self.pet_size + self.canvas_pad * 2
+        self.christmas_mode = datetime.date.today().month == 12
+        self._sprite_extra_top = 0
 
         self.win.overrideredirect(True)
         self.win.wm_attributes("-topmost", True)
@@ -1200,6 +1322,11 @@ class KaiDesktopPet:
         if 14 not in self.raw_sprites and 12 in self.raw_sprites:
             self.raw_sprites[14] = self.raw_sprites[12]
 
+        hat_path = resource_path(os.path.join("assets", "effects", "santa_hat.png"))
+        self.santa_hat_raw: Optional[Image.Image] = (
+            Image.open(hat_path).convert("RGBA") if os.path.exists(hat_path) else None
+        )
+
         self.photos_normal: Dict[int, ImageTk.PhotoImage] = {}
         self.photos_mirrored: Dict[int, ImageTk.PhotoImage] = {}
         self._rebuild_sprite_cache()
@@ -1216,6 +1343,12 @@ class KaiDesktopPet:
             if os.path.exists(p):
                 im = Image.open(p).convert("RGBA")
                 self.fx_photos[f"heart_{i}"] = prep_photo(im, (20, 20), for_canvas=True)
+        for i in range(3):
+            p = resource_path(os.path.join("assets", "effects", f"snow_fx_{i}.png"))
+            if os.path.exists(p):
+                im = Image.open(p).convert("RGBA")
+                sz = 16 if i == 0 else 14
+                self.fx_photos[f"snow_{i}"] = prep_photo(im, (sz, sz), for_canvas=True)
 
         hb_path = resource_path(os.path.join("assets", "effects", "heart_bubble.png"))
         self.heart_popup = HeartBubblePopup(self.win, Image.open(hb_path).convert("RGBA"))
@@ -1307,12 +1440,78 @@ class KaiDesktopPet:
             if popup is not None:
                 keep_window_topmost(popup.win)
 
+    def _apply_santa_hat(self, sprite_img: Image.Image) -> Image.Image:
+        """Perch a soft mini Santa hat on the upper-right crown while keeping Hùng at full size."""
+        sp = sprite_img.convert("RGBA")
+        if self.santa_hat_raw is None:
+            return sp
+        w, h = sp.size
+        top_pad = int(h * 0.17)
+        canvas = Image.new("RGBA", (w, h + top_pad), (0, 0, 0, 0))
+        canvas.alpha_composite(sp, (0, top_pad))
+
+        bbox = sp.getbbox()
+        if bbox is None:
+            return canvas
+        bx0, by0, bx1, by1 = bbox
+        bh = max(1, by1 - by0)
+
+        head_slice = sp.crop((bx0, by0, bx1, min(by1, by0 + max(1, int(bh * 0.35)))))
+        hbbox = head_slice.getbbox()
+        if hbbox is not None:
+            head_x0 = bx0 + hbbox[0]
+            head_x1 = bx0 + hbbox[2]
+            head_top_y = by0 + hbbox[1]
+        else:
+            head_x0, head_x1, head_top_y = bx0, bx1, by0
+
+        # Cap head width so sprites with floating hearts (e.g. 13.png) keep identical mini hat size
+        head_w = min(max(1, head_x1 - head_x0), int(w * 0.72))
+        head_cx = (head_x0 + head_x1) / 2.0
+
+        target_w = max(1, int(head_w * 0.56))
+        target_h = max(1, int(self.santa_hat_raw.height * (target_w / self.santa_hat_raw.width)))
+        hat_resized = self.santa_hat_raw.resize((target_w, target_h), Image.Resampling.LANCZOS)
+        hat_rot = hat_resized.rotate(-14, resample=Image.Resampling.BICUBIC, expand=True)
+
+        hx = int(head_cx + head_w * 0.14 - hat_rot.width * 0.48)
+        hy = max(2, int(top_pad + head_top_y - hat_rot.height * 0.56))
+        canvas.alpha_composite(hat_rot, (hx, hy))
+        return canvas
+
     def _rebuild_sprite_cache(self) -> None:
-        sz = (self.pet_size, self.pet_size)
+        use_hat = self.christmas_mode and self.santa_hat_raw is not None
+        extra_h = int(self.pet_size * 0.17) if use_hat else 0
+        self._sprite_extra_top = extra_h
+        sz = (self.pet_size, self.pet_size + extra_h)
         for i, im in self.raw_sprites.items():
-            self.photos_normal[i] = prep_photo(im, sz, for_canvas=True)
+            src = self._apply_santa_hat(im) if use_hat else im
+            self.photos_normal[i] = prep_photo(src, sz, for_canvas=True)
             if i in (2, 3):
-                self.photos_mirrored[i] = prep_photo(ImageOps.mirror(im), sz, for_canvas=True)
+                self.photos_mirrored[i] = prep_photo(ImageOps.mirror(src), sz, for_canvas=True)
+
+    def toggle_christmas_mode(self) -> None:
+        self.christmas_mode = not self.christmas_mode
+        self._close_interactive_popups()
+        self._rebuild_sprite_cache()
+        self._last_photo = None
+        if not self.christmas_mode:
+            self.particles = [p for p in self.particles if not p.img_key.startswith("snow_")]
+        else:
+            self.spawn_snow_particles(count=4)
+        msg = (
+            "Đã bật chế độ Giáng Sinh rồi nè cậu!"
+            if self.christmas_mode
+            else "Đã chuyển về giao diện mặc định rồi nha cậu!"
+        )
+        self.bubble.show(
+            msg,
+            self.x + self.canvas_pad,
+            self.y + self.canvas_pad,
+            self.pet_size,
+            style="pink" if self.christmas_mode else "blue",
+            duration_ms=3400,
+        )
 
     def set_pet_size(self, new_size: int) -> None:
         self.pet_size = new_size
@@ -1330,6 +1529,18 @@ class KaiDesktopPet:
 
     def check_startup_greeting(self) -> None:
         now = datetime.datetime.now()
+        if self.christmas_mode:
+            msg = "Giáng Sinh ấm áp nha cậu!" if 5 <= now.hour < 12 else "Merry Christmas cậu nhé!"
+            self.spawn_snow_particles(count=3)
+            self.bubble.show(
+                msg,
+                self.x + self.canvas_pad,
+                self.y + self.canvas_pad,
+                self.pet_size,
+                style="pink",
+                duration_ms=4200,
+            )
+            return
         if 5 <= now.hour < 12:
             self.bubble.show(
                 "Buổi sáng nha cậu!",
@@ -1524,8 +1735,9 @@ class KaiDesktopPet:
         step_mode = self.click_cycle % 3
         self.click_cycle += 1
         if step_mode == 0:
+            msgs = CHRISTMAS_CLICK_MESSAGES if self.christmas_mode else CLICK_MESSAGES
             self.bubble.show(
-                random.choice(CLICK_MESSAGES),
+                random.choice(msgs),
                 self.x + self.canvas_pad,
                 self.y + self.canvas_pad,
                 self.pet_size,
@@ -1542,8 +1754,11 @@ class KaiDesktopPet:
         self.state = "love_talk"
         self.state_timer = 130
         self.spawn_heart_particles(count=8)
+        if self.christmas_mode:
+            self.spawn_snow_particles(count=3)
+        msgs = CHRISTMAS_LOVE_MESSAGES if self.christmas_mode else LOVE_MESSAGES
         self.bubble.show(
-            random.choice(LOVE_MESSAGES),
+            random.choice(msgs),
             self.x + self.canvas_pad,
             self.y + self.canvas_pad,
             self.pet_size,
@@ -1560,8 +1775,9 @@ class KaiDesktopPet:
                 self.y + self.canvas_pad,
                 self.pet_size,
             )
+        msgs = CHRISTMAS_DAYDREAM_MESSAGES if self.christmas_mode else DAYDREAM_MESSAGES
         self.bubble.show(
-            random.choice(DAYDREAM_MESSAGES),
+            random.choice(msgs),
             self.x + self.canvas_pad,
             self.y + self.canvas_pad,
             self.pet_size,
@@ -1569,6 +1785,8 @@ class KaiDesktopPet:
             duration_ms=4000,
         )
         self.spawn_heart_particles(count=4)
+        if self.christmas_mode:
+            self.spawn_snow_particles(count=3)
 
     def on_right_click(self, event: tk.Event) -> None:
         self.settings_menu.show(event.x_root, event.y_root)
@@ -1587,6 +1805,32 @@ class KaiDesktopPet:
                     gravity=-0.05,
                     life=0,
                     max_life=38,
+                    img_key=random.choice(keys),
+                    sway_phase=random.uniform(0, math.pi * 2),
+                )
+            )
+
+    def spawn_snow_particles(self, count: int = 1) -> None:
+        """Spawn gentle snowflakes mainly around the left/right edges so Hùng stays unobstructed."""
+        keys = [k for k in self.fx_photos if k.startswith("snow_")]
+        if not keys:
+            return
+        for _ in range(count):
+            side = random.choice((-1, 1))
+            edge_x = (
+                random.uniform(10, self.canvas_pad + 18)
+                if side < 0
+                else random.uniform(self.win_size - self.canvas_pad - 18, self.win_size - 10)
+            )
+            self.particles.append(
+                FxParticle(
+                    x=edge_x,
+                    y=random.uniform(6, 28),
+                    vx=random.uniform(-0.25, 0.25),
+                    vy=random.uniform(0.7, 1.25),
+                    gravity=0.0,
+                    life=0,
+                    max_life=random.randint(65, 95),
                     img_key=random.choice(keys),
                     sway_phase=random.uniform(0, math.pi * 2),
                 )
@@ -1632,6 +1876,10 @@ class KaiDesktopPet:
             self._ensure_topmost()
         if self.frame % 150 == 0 and self.state not in ("drag", "fall"):
             self.refresh_work_area()
+        if self.christmas_mode and self.frame % 20 == 0:
+            active_snow = sum(1 for p in self.particles if p.img_key.startswith("snow_"))
+            if active_snow < 7:
+                self.spawn_snow_particles(count=1)
 
         floor_y = self.work_bottom - self.win_size + self.canvas_pad
         left_lim = self.work_left
@@ -1760,7 +2008,7 @@ class KaiDesktopPet:
         c.coords(
             self.pet_item,
             self.canvas_pad + self.pet_size / 2,
-            self.canvas_pad + self.pet_size / 2 + bob,
+            self.canvas_pad + self.pet_size / 2 - self._sprite_extra_top / 2 + bob,
         )
 
         if self._had_fx or self.particles:
